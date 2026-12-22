@@ -21,6 +21,16 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
 footer nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
 footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+footer button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+footer button:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+#cookies { position: fixed; z-index: 1; left: 10px; bottom: 10px; max-width: min(420px, calc(100vw - 20px)); padding: 18px; background: #fff; border: 1px solid #100f0f; }
+#cookies[hidden] { display: none; }
+#cookies a { text-decoration: underline; }
+#cookies div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+#cookies button { font: inherit; color: inherit; background: #fff; border: 1px solid #100f0f; padding: 8px 14px; cursor: pointer; }
+#cookies button:hover { background: #100f0f; color: #fff; }
+
 dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: rgb(255 255 255 / .95); color: #100f0f; }
 dialog::backdrop { background: none; }
 dialog figure { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px 72px; }

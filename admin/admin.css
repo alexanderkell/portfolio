@@ -57,3 +57,5 @@ legend { padding: 0; margin-bottom: 6px; }
 #fonts b { font-size: 32px; line-height: 1.15; overflow-wrap: anywhere; }
 #sample { text-transform: uppercase; letter-spacing: .2em; font-size: 16px; }
 #sample:empty { display: none; }
+form small { color: #5f5f5f; }
+input:invalid { border-color: #b3261e !important; }

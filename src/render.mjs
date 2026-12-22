@@ -21,6 +21,8 @@ export function render(site) {
   const links = site.links.split('\n').map((l) => l.trim().match(/^(.*?):\s*(https?:\/\/\S+)$/i)).filter(Boolean)
     .map((m) => `<a href="${esc(m[2])}" target="_blank" rel="noopener">${esc(m[1])}</a>`);
   if (site.email) links.unshift(`<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>`);
+  // Google Analytics, only if a valid measurement ID has been set in the editor.
+  const ga = /^G-[A-Z0-9]{4,20}$/.test(site.analytics) ? site.analytics : '';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -30,7 +32,8 @@ export function render(site) {
 <meta name="description" content="${esc([site.name, site.tagline].filter(Boolean).join(', '))}">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/site.css">
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js" defer></script>${ga ? `
+<script src="assets/analytics.js" data-id="${ga}" defer></script>` : ''}
 </head>
 <body style="--name: ${esc(site.color)}; --name-font: ${family(site.nameFont)}; --name-weight: ${FONTS[site.nameFont].weight}; --text-font: ${family(site.textFont)}">
 <header>
@@ -43,7 +46,12 @@ ${site.photos.map(tile).join('\n')}
 <footer>
   <p>© ${new Date().getFullYear()} ${esc(site.name)}</p>
   ${links.length ? `<nav aria-label="Contact">${links.join('')}</nav>` : ''}
+  ${ga ? '<button id="cookie-settings" type="button">Cookies</button>' : ''}
 </footer>
+${ga ? `<section id="cookies" aria-label="Cookies" hidden>
+  <p>Can I use Google Analytics cookies to count visits to this site? <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses this data</a></p>
+  <div><button type="button" value="yes">Yes, that’s fine</button><button type="button" value="no">No thanks</button></div>
+</section>` : ''}
 <dialog aria-label="Photo">
   <button class="close" aria-label="Close">×</button>
   <button class="prev" aria-label="Previous photo">‹</button>

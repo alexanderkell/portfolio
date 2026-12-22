@@ -18,7 +18,7 @@ const TRASH = path.join(CONTENT, '.trash');
 
 export const SIZES = { l: 2400, m: 1200, s: 600 };
 
-const DEFAULTS = { name: 'Your Name', tagline: 'Photographer', color: '#e8c5c5', email: '', links: '', nameFont: 'Bodoni Moda', textFont: 'David Libre', order: 'newest', photos: [] };
+const DEFAULTS = { name: 'Your Name', tagline: 'Photographer', color: '#e8c5c5', email: '', links: '', analytics: '', nameFont: 'Bodoni Moda', textFont: 'David Libre', order: 'newest', photos: [] };
 
 const str = (v) => (typeof v === 'string' ? v : '');
 const newId = () => randomBytes(6).toString('hex');
@@ -55,6 +55,7 @@ export function save(input) {
       name: str(input.name), tagline: str(input.tagline),
       color: /^#[0-9a-f]{6}$/i.test(input.color) ? input.color : DEFAULTS.color,
       email: str(input.email).trim(), links: str(input.links),
+      analytics: str(input.analytics ?? old.analytics).trim().toUpperCase(),
       nameFont: Object.hasOwn(FONTS, input.nameFont) ? input.nameFont : old.nameFont,
       textFont: Object.hasOwn(FONTS, input.textFont) ? input.textFont : old.textFont,
       order: input.order === 'own' ? 'own' : 'newest',
