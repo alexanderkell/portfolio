@@ -1,0 +1,96 @@
+{
+  "name": "Alex Kell",
+  "tagline": "Photography",
+  "color": "#00364a",
+  "email": "",
+  "links": "",
+  "nameFont": "Inter",
+  "textFont": "Inter",
+  "order": "own",
+  "photos": [
+    {
+      "id": "abd8aa8a1d20",
+      "w": 2400,
+      "h": 1600,
+      "caption": "In their element",
+      "taken": "2026-10-24T12:02:12"
+    },
+    {
+      "id": "20e94f214f27",
+      "w": 2400,
+      "h": 1773,
+      "caption": "Chilling",
+      "taken": "2025-09-19T18:11:06"
+    },
+    {
+      "id": "efe306354566",
+      "w": 2400,
+      "h": 1600,
+      "caption": "Incoming",
+      "taken": "2026-10-26T08:24:15"
+    },
+    {
+      "id": "c0d2ec7502ca",
+      "w": 1125,
+      "h": 751,
+      "caption": "Swinging",
+      "taken": "2022-12-12T21:44:21"
+    },
+    {
+      "id": "947d5bc3ad12",
+      "w": 2400,
+      "h": 1600,
+      "caption": "Reflection",
+      "taken": "2026-10-29T10:51:46"
+    },
+    {
+      "id": "af2469182bba",
+      "w": 2400,
+      "h": 1600,
+      "caption": "Eating together",
+      "taken": "2026-10-24T11:41:43"
+    },
+    {
+      "id": "e2b9edba36ac",
+      "w": 2400,
+      "h": 1600,
+      "caption": "Hoping for more",
+      "taken": "2026-05-25T15:29:02"
+    },
+    {
+      "id": "7eea28db1a05",
+      "w": 2400,
+      "h": 1600,
+      "caption": "Resting",
+      "taken": "2026-05-22T14:04:21"
+    },
+    {
+      "id": "426a5a92fa9f",
+      "w": 1620,
+      "h": 1080,
+      "caption": "What's coming next?",
+      "taken": "2025-03-13T15:25:22"
+    },
+    {
+      "id": "90047641c369",
+      "w": 1056,
+      "h": 705,
+      "caption": "Next steps",
+      "taken": "2022-12-12T21:37:21"
+    },
+    {
+      "id": "ab4ae85eaaea",
+      "w": 2400,
+      "h": 1600,
+      "caption": "Flow state",
+      "taken": "2022-12-10T16:59:42"
+    },
+    {
+      "id": "86474fea846f",
+      "w": 1620,
+      "h": 1080,
+      "caption": "Leading from the back",
+      "taken": "2025-03-12T18:05:50"
+    }
+  ]
+}

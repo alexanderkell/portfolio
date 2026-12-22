@@ -1,0 +1,59 @@
+@import url(/assets/fonts.css);
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { max-width: 1200px; margin: auto; padding: 28px 24px 90px; background: #fcfcfc; color: #100f0f; font: 15px/1.45 system-ui, sans-serif; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid #100f0f; outline-offset: 2px; }
+header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+header div { display: flex; gap: 8px; }
+h1 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+.button, li button { display: inline-block; background: #fff; border: 1px solid #ccc; padding: 8px 13px; text-decoration: none; }
+.button:hover, li button:hover:enabled { border-color: #100f0f; }
+button:disabled { opacity: .35; cursor: default; }
+#exported { background: #f1f1ef; padding: 14px 16px; margin-bottom: 20px; }
+
+.drop { display: grid; justify-items: center; gap: 4px; padding: 52px 20px; border: 2px dashed #888; text-align: center; cursor: pointer; }
+.drop strong { font-size: 19px; font-weight: 600; }
+.drop span { color: #5f5f5f; }
+.drop:hover, .dropping .drop { border-color: #100f0f; background: #f1f1ef; }
+.drop:focus-within { outline: 2px solid #100f0f; outline-offset: 2px; }
+.drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+#photos { list-style: none; padding: 0; margin: 24px 0 36px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px 12px; }
+li { display: grid; gap: 8px; align-content: start; min-width: 0; }
+li > img, .waiting { display: grid; place-items: center; width: 100%; aspect-ratio: 1; object-fit: contain; background: #eee; }
+li > img { cursor: grab; }
+.waiting { color: #5f5f5f; padding: 12px; text-align: center; overflow-wrap: anywhere; }
+li div:not(.waiting) { display: flex; gap: 6px; }
+li button { padding: 5px 10px; font-size: 14px; }
+li button:last-child { margin-left: auto; color: #b3261e; }
+.dragging { opacity: .35; }
+.over { outline: 3px solid #100f0f; outline-offset: 3px; }
+
+input:not([type=file], [type=color], [type=radio]), textarea, form select { width: 100%; background: #fff; border: 1px solid #ccc; border-radius: 0; padding: 8px 10px; }
+summary { cursor: pointer; font-size: 17px; font-weight: 600; padding: 8px 0; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 10px; }
+form label { display: grid; gap: 6px; align-content: start; }
+input[type=color] { width: 72px; height: 38px; padding: 2px; border: 1px solid #ccc; background: #fff; }
+.wide { grid-column: 1 / -1; }
+#status { position: fixed; right: 20px; bottom: 20px; max-width: min(440px, 90vw); background: #100f0f; color: #fff; padding: 9px 14px; white-space: pre-line; }
+#status:empty { display: none; }
+#status.error { background: #b3261e; }
+@media (max-width: 600px) { form { grid-template-columns: 1fr; } #photos { grid-template-columns: 1fr 1fr; } }
+#ordering { margin-top: 20px; display: grid; gap: 8px; }
+#ordering select { font: inherit; padding: 7px 10px; margin-left: 6px; background: #fff; border: 1px solid #ccc; border-radius: 0; }
+#undated { color: #5f5f5f; max-width: 75ch; }
+#undated:empty { display: none; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 6px; }
+#fonts { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+#fonts label { position: relative; background: #fff; border: 1px solid #ccc; padding: 14px; gap: 6px; color: #5f5f5f; font-size: 13px; cursor: pointer; min-width: 0; }
+#fonts label:hover { border-color: #100f0f; }
+#fonts label:has(:checked) { border-color: #100f0f; box-shadow: inset 0 0 0 1px #100f0f; }
+#fonts label:has(:focus-visible) { outline: 2px solid #100f0f; outline-offset: 2px; }
+#fonts input { position: absolute; opacity: 0; }
+#fonts b { font-size: 32px; line-height: 1.15; overflow-wrap: anywhere; }
+#sample { text-transform: uppercase; letter-spacing: .2em; font-size: 16px; }
+#sample:empty { display: none; }

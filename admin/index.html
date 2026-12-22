@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit my pictures</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="admin.css">
+<script src="admin.js" type="module"></script>
+</head>
+<body>
+<header>
+  <h1>My pictures</h1>
+  <div>
+    <a class="button" href="/" target="_blank">View website</a>
+    <button class="button" id="export" type="button">Export website</button>
+  </div>
+</header>
+<p id="exported" hidden>Exported. To update the live site, run this in Terminal from your Portfolio folder: <code>git add -A &amp;&amp; git commit -m "Update pictures" &amp;&amp; git push</code></p>
+
+<label class="drop"><strong>Drop pictures here, or click to choose</strong><span>You can add as many as you like at once.</span>
+  <input id="files" type="file" multiple accept="image/*,.heic,.heif,.dng,.cr2,.cr3,.nef,.arw,.raf"></label>
+<div id="ordering" hidden>
+  <label>Order <select id="order"><option value="newest">Newest first, by date taken</option><option value="own">My own order</option></select></label>
+  <p id="undated"></p>
+</div>
+<ul id="photos"></ul>
+
+<details>
+  <summary>Name, fonts and links</summary>
+  <form>
+    <label>Name<input name="name"></label>
+    <label>Line under your name<input name="tagline"></label>
+    <fieldset class="wide"><legend>Font for your name</legend><div id="fonts"></div></fieldset>
+    <label class="wide">Font for the small text<select name="textFont"></select></label>
+    <p class="wide" id="sample"></p>
+    <label>Email (optional, shown publicly)<input name="email" type="email"></label>
+    <label>Name colour<input name="color" type="color"></label>
+    <label class="wide">Links, one per line (optional)<textarea name="links" rows="3" placeholder="Instagram: https://instagram.com/yourname"></textarea></label>
+  </form>
+</details>
+<p id="status" role="status"></p>
+</body>
+</html>

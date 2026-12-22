@@ -1,0 +1,42 @@
+@import url(fonts.css);
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: #fcfcfc; color: #100f0f; font: 16px/1.4 var(--text-font); }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid #100f0f; outline-offset: 3px; }
+
+header { padding: 28px 10px 44px; }
+h1 { color: var(--name); font: var(--name-weight) clamp(40px, 5.6vw, 88px)/1.05 var(--name-font); letter-spacing: 0; overflow-wrap: break-word; }
+header p { margin-top: 10px; font-size: 16px; line-height: 1.2; letter-spacing: .2em; text-transform: uppercase; }
+
+/* Nothing is cropped. Pictures in a row share a height, and each is as wide as
+   its own shape needs. Change --row for bigger or smaller pictures. */
+.photos { --row: 31vw; flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 10px; padding: 0 10px; }
+.photos::after { content: ''; flex: 9999 0 0; }
+.photos a { flex: var(--ratio) 0 calc(var(--ratio) * var(--row)); max-width: min(100%, calc(var(--ratio) * var(--row) * 1.5)); aspect-ratio: var(--ratio); background: #eee; }
+.photos img { display: block; width: 100%; height: 100%; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; padding: 44px 10px 28px; letter-spacing: .06em; }
+footer nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: rgb(255 255 255 / .95); color: #100f0f; }
+dialog::backdrop { background: none; }
+dialog figure { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px 72px; }
+dialog img { min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; }
+dialog figcaption { flex: none; text-align: center; max-width: 65ch; }
+dialog figcaption:empty { display: none; }
+dialog button { position: absolute; z-index: 1; width: 52px; height: 52px; border: 0; background: none; color: inherit; font: 300 44px/1 system-ui, sans-serif; cursor: pointer; }
+.close { top: 6px; right: 10px; }
+.prev, .next { top: calc(50% - 26px); }
+.prev { left: 10px; }
+.next { right: 10px; }
+
+@media (max-width: 640px) {
+  .photos a { flex: 0 0 100%; max-width: 100%; }
+  header { padding-bottom: 32px; }
+  header p { font-size: 14px; letter-spacing: .12em; }
+  dialog figure { padding: 60px 10px; }
+  .prev, .next { top: auto; bottom: 4px; }
+}
